@@ -26,7 +26,7 @@ const cardVariants: Variants = {
     y: 0,
     scale: 1,
     transition: {
-      type: "spring",
+      type: "spring", // ✅ FIXED (literal-safe)
       stiffness: 80,
       damping: 20,
     },
@@ -34,7 +34,7 @@ const cardVariants: Variants = {
 };
 
 export default function Contact() {
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -145,7 +145,11 @@ export default function Contact() {
               Sending email...
               <motion.span
                 animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1,
+                  ease: "linear",
+                }}
                 className="inline-block w-4 h-4 border-2 border-t-transparent border-gray-600 dark:border-white rounded-full"
               />
             </motion.div>
