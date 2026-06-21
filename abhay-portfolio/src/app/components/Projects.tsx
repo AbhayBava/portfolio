@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
+import type { Variants } from "framer-motion";
 
 const projects = [
   {
@@ -23,13 +24,17 @@ const projects = [
   },
 ];
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 50, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: {
+      type: "tween",
+      duration: 0.6,
+      ease: "easeOut",
+    },
   },
 };
 

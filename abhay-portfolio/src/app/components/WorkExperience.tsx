@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaBriefcase, FaStar } from "react-icons/fa";
 import Image from "next/image";
+import type { Variants } from "framer-motion";
+
 
 // Define experience list
 const experiences = [
@@ -40,7 +42,7 @@ const experiences = [
 ];
 
 // Animation variants
-const cardVariants = {
+const cardVariants: Variants = {
   collapsed: {
     rotateX: 0,
     scale: 1,
@@ -59,7 +61,6 @@ const cardVariants = {
     },
   },
 };
-
 export default function WorkExperience() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
